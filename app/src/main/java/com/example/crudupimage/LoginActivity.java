@@ -96,7 +96,20 @@ public class LoginActivity extends AppCompatActivity {
                     }
                 },
                 error -> {
-                    Toast.makeText(LoginActivity.this, "Gagal terhubung ke server", Toast.LENGTH_SHORT).show();
+                    error.printStackTrace();
+                    String errMessage;
+                    if (error instanceof com.android.volley.TimeoutError) {
+                        errMessage = "Koneksi Timeout (Waktu Habis). Pastikan Apache & MySQL di XAMPP Control Panel sudah di-START!";
+                    } else if (error instanceof com.android.volley.NoConnectionError) {
+                        errMessage = "Tidak ada koneksi ke XAMPP (10.0.2.2). Pastikan Apache di XAMPP aktif.";
+                    } else if (error.networkResponse != null) {
+                        errMessage = "Server Error HTTP " + error.networkResponse.statusCode;
+                    } else if (error.getMessage() != null && !error.getMessage().isEmpty()) {
+                        errMessage = error.getMessage();
+                    } else {
+                        errMessage = "Gagal terhubung ke XAMPP. Cek Apache & MySQL.";
+                    }
+                    Toast.makeText(LoginActivity.this, errMessage, Toast.LENGTH_LONG).show();
                 }) {
             @Override
             protected Map<String, String> getParams() {
@@ -106,6 +119,12 @@ public class LoginActivity extends AppCompatActivity {
                 return params;
             }
         };
+
+        request.setRetryPolicy(new com.android.volley.DefaultRetryPolicy(
+                20000,
+                1,
+                com.android.volley.DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
+        ));
 
         Volley.newRequestQueue(this).add(request);
     }
