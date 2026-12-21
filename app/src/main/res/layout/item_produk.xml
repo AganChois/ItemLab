@@ -3,31 +3,37 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    android:layout_marginHorizontal="4dp"
+    android:layout_marginBottom="14dp"
+    android:layout_marginHorizontal="2dp"
     app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:cardBackgroundColor="@android:color/white">
+    app:cardElevation="3dp"
+    app:cardBackgroundColor="@color/white"
+    app:strokeColor="#E2E8F0"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Product Image -->
         <ImageView
             android:id="@+id/imgProduk"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="180dp"
             android:scaleType="centerCrop"
+            android:background="#F1F5F9"
             android:src="@android:drawable/ic_menu_gallery"
-            android:contentDescription="Gambar Alat" />
+            android:contentDescription="Gambar Alat Laboratorium" />
 
+        <!-- Card Content Body -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- Title & Availability Badge -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -40,14 +46,15 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Nama Alat"
-                    android:textColor="#1976D2"
-                    android:textSize="22sp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp"
+                    android:fontFamily="sans-serif-medium"
                     android:textStyle="bold" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardCornerRadius="8dp"
+                    app:cardCornerRadius="12dp"
                     app:cardElevation="0dp"
                     app:strokeWidth="0dp">
 
@@ -55,56 +62,63 @@
                         android:id="@+id/txtStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="#4CAF50"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="6dp"
+                        android:background="@color/accent_green"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
                         android:text="Tersedia"
-                        android:textColor="@android:color/white"
-                        android:textSize="12sp"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif-medium"
                         android:textStyle="bold" />
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
+            <!-- Kategori Ruangan Lab -->
+            <TextView
+                android:id="@+id/txtKategoriRuangan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Ruangan: Lab Programming"
+                android:textSize="13sp"
+                android:textColor="@color/primary"
+                android:fontFamily="sans-serif-medium"
+                app:drawableStartCompat="@drawable/ic_location_pin"
+                android:drawablePadding="8dp" />
+
+            <!-- Tahun Beli -->
             <TextView
                 android:id="@+id/txtHarga"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="4dp"
                 android:text="Tahun Beli: 2023"
-                android:textSize="14sp"
-                android:textColor="#546E7A"
-                app:drawableStartCompat="@android:drawable/ic_menu_today"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary"
+                app:drawableStartCompat="@drawable/ic_calendar_icon"
                 android:drawablePadding="8dp" />
 
+            <!-- Jumlah Unit -->
             <TextView
                 android:id="@+id/txtStok"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Jumlah Unit: 5"
-                android:textSize="14sp"
-                android:textColor="#546E7A"
-                app:drawableStartCompat="@android:drawable/ic_menu_sort_by_size"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary"
+                app:drawableStartCompat="@drawable/ic_inventory_box"
                 android:drawablePadding="8dp" />
 
-            <TextView
-                android:id="@+id/txtKategoriRuangan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Ruangan: Lab Programming"
-                android:textSize="14sp"
-                android:textColor="#546E7A"
-                app:drawableStartCompat="@android:drawable/ic_menu_compass"
-                android:drawablePadding="8dp" />
-
+            <!-- Divider Line -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E0E0E0"
-                android:layout_marginTop="16dp"
+                android:background="@color/divider_color"
+                android:layout_marginTop="14dp"
                 android:layout_marginBottom="8dp"/>
 
+            <!-- Action Buttons: Ubah & Hapus -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -115,17 +129,31 @@
                     android:id="@+id/btnEdit"
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="36dp"
+                    android:paddingHorizontal="12dp"
                     android:text="Ubah"
-                    android:textColor="#1976D2" />
+                    android:textColor="@color/primary"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    app:icon="@drawable/ic_edit_blue"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/primary"
+                    app:iconPadding="4dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnHapus"
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="36dp"
+                    android:paddingHorizontal="12dp"
                     android:text="Hapus"
-                    android:textColor="#D32F2F" />
+                    android:textColor="@color/danger_red"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    app:icon="@drawable/ic_delete_red"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/danger_red"
+                    app:iconPadding="4dp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

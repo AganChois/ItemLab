@@ -1,0 +1,92 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="150dp"
+    android:viewportWidth="200"
+    android:viewportHeight="160">
+
+    <!-- Soft background blob -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M30,80 C20,40 60,10 110,20 C160,30 180,70 170,110 C160,150 110,160 60,140 C20,120 40,100 30,80 Z" />
+
+    <!-- Checklist Clipboard (Back layer) -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M90,30 h70 c5,0 9,4 9,9 v90 c0,5 -4,9 -9,9 h-70 c-5,0 -9,-4 -9,-9 v-90 c0,-5 4,-9 9,-9 Z" />
+
+    <!-- Clipboard inner paper -->
+    <path
+        android:fillColor="#E1F5FE"
+        android:pathData="M96,44 h58 c3,0 5,2 5,5 v74 c0,3 -2,5 -5,5 h-58 c-3,0 -5,-2 -5,-5 v-74 c0,-3 2,-5 5,-5 Z" />
+
+    <!-- Clipboard clip top -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M110,24 h30 c3,0 5,2 5,5 v8 h-40 v-8 c0,-3 2,-5 5,-5 Z" />
+
+    <!-- Checklist Lines & Checkmarks -->
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M106,56 l4,4 l8,-8 l3,3 l-11,11 l-7,-7 Z" />
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M128,58 h20 v4 h-20 Z" />
+
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M106,76 l4,4 l8,-8 l3,3 l-11,11 l-7,-7 Z" />
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M128,78 h20 v4 h-20 Z" />
+
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M106,96 l4,4 l8,-8 l3,3 l-11,11 l-7,-7 Z" />
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M128,98 h20 v4 h-20 Z" />
+
+    <!-- Lab Flask (Front layer) -->
+    <!-- Flask Outer Outline -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M54,50 h12 v20 l18,36 c3,6 -1,14 -8,14 h-36 c-7,0 -11,-8 -8,-14 l18,-36 v-20 Z" />
+
+    <!-- Flask Inner glass -->
+    <path
+        android:fillColor="#E0F7FA"
+        android:pathData="M56,54 h8 v18 l16,32 c2,4 -1,10 -6,10 h-32 c-5,0 -8,-6 -6,-10 l16,-32 v-18 Z" />
+
+    <!-- Liquid inside Flask -->
+    <path
+        android:fillColor="#0288D1"
+        android:pathData="M44,92 c8,4 16,-4 24,0 l12,22 c1,3 -1,6 -4,6 h-32 c-3,0 -5,-3 -4,-6 l4,-22 Z" />
+
+    <!-- Flask Reflection / Highlight -->
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M42,94 l-4,8 c-1,2 0,4 2,4 h4 c-1,0 -2,-1 -2,-2 l2,-6 c1,-2 0,-3 -2,-4 Z" />
+
+    <!-- Floating Bubbles -->
+    <path
+        android:fillColor="#0288D1"
+        android:pathData="M58,38 a5,5 0 1,0 0.01,0 Z" />
+    <path
+        android:fillColor="#0288D1"
+        android:pathData="M70,44 a4,4 0 1,0 0.01,0 Z" />
+    <path
+        android:fillColor="#0288D1"
+        android:pathData="M64,28 a3,3 0 1,0 0.01,0 Z" />
+
+    <!-- Sparkles / Motion lines on right -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M174,60 h10 v4 h-10 Z" />
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M178,74 l8,4 l-2,4 l-8,-4 Z" />
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M178,46 l8,-4 l2,4 l-8,4 Z" />
+
+</vector>

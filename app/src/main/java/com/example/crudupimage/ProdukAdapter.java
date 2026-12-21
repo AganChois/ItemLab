@@ -61,14 +61,14 @@ public class ProdukAdapter
             int stokCount = Integer.parseInt(produk.getStok());
             if (stokCount > 0) {
                 holder.txtStatus.setText("Tersedia");
-                holder.txtStatus.setBackgroundColor(Color.parseColor("#4CAF50")); // Green
+                holder.txtStatus.setBackgroundColor(Color.parseColor("#16B86A")); // Accent Green
             } else {
                 holder.txtStatus.setText("Tidak Tersedia");
-                holder.txtStatus.setBackgroundColor(Color.parseColor("#F44336")); // Red
+                holder.txtStatus.setBackgroundColor(Color.parseColor("#EF4444")); // Danger Red
             }
         } catch (NumberFormatException e) {
             holder.txtStatus.setText("Tersedia");
-            holder.txtStatus.setBackgroundColor(Color.parseColor("#4CAF50"));
+            holder.txtStatus.setBackgroundColor(Color.parseColor("#16B86A"));
         }
         
         String namaAlat = produk.getNamaAlat();
