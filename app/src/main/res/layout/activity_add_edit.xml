@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F0F4F8">
+    android:background="@color/colorBackground"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,64 +16,75 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Form Pendataan Alat"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#1976D2"
             android:layout_marginBottom="24dp"
-            android:gravity="center" />
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="Form Pendataan Alat"
+            android:textColor="@color/colorPrimary"
+            android:textSize="24sp" />
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Material3.CardView.Elevated"
             android:layout_width="match_parent"
             android:layout_height="220dp"
             android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/colorSurface"
             app:cardCornerRadius="16dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="1dp"
-            app:strokeColor="#B0BEC5">
+            app:cardElevation="4dp">
 
             <ImageView
                 android:id="@+id/imgPreview"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_camera"
                 android:background="#E3F2FD"
-                android:contentDescription="Preview Gambar" />
+                android:contentDescription="Preview Gambar"
+                android:scaleType="centerCrop"
+                app:srcCompat="@android:drawable/ic_menu_camera"
+                app:tint="@color/colorPrimary" />
         </com.google.android.material.card.MaterialCardView>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="32dp">
+            android:layout_marginBottom="32dp"
+            android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAmbilFoto"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:layout_height="55dp"
+                android:fontFamily="sans-serif"
                 android:text="Kamera"
+                app:backgroundTint="#E3F2FD"
                 app:icon="@android:drawable/ic_menu_camera"
-                android:layout_marginEnd="8dp" />
+                app:iconTint="@color/colorPrimary"
+                android:textColor="@color/colorPrimary" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPilihGambar"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:layout_height="55dp"
+                android:fontFamily="sans-serif"
                 android:text="Galeri"
-                app:icon="@android:drawable/ic_menu_gallery" />
+                app:icon="@android:drawable/ic_menu_gallery"
+                app:iconTint="@color/colorPrimary"
+                app:strokeColor="@color/colorPrimary"
+                android:textColor="@color/colorPrimary" />
         </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Material3.CardView.Elevated"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/colorSurface"
             app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:cardBackgroundColor="@android:color/white">
+            app:cardElevation="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -80,29 +93,43 @@
                 android:padding="20dp">
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp">
+                    android:layout_marginBottom="16dp"
+                    android:hint="Nama Alat Laboratorium"
+                    app:boxCornerRadiusBottomEnd="8dp"
+                    app:boxCornerRadiusBottomStart="8dp"
+                    app:boxCornerRadiusTopEnd="8dp"
+                    app:boxCornerRadiusTopStart="8dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtNamaProduk"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Nama Alat Laboratorium"
-                        android:inputType="text" />
+                        android:fontFamily="sans-serif"
+                        android:inputType="text"
+                        android:minHeight="48dp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp">
+                    android:layout_marginBottom="16dp"
+                    android:hint="Tahun Pembelian (Cth: 2023)"
+                    app:boxCornerRadiusBottomEnd="8dp"
+                    app:boxCornerRadiusBottomStart="8dp"
+                    app:boxCornerRadiusTopEnd="8dp"
+                    app:boxCornerRadiusTopStart="8dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtHarga"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Tahun Pembelian (Cth: 2023)"
-                        android:inputType="number" />
+                        android:fontFamily="sans-serif"
+                        android:inputType="number"
+                        android:minHeight="48dp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -110,49 +137,65 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    android:hint="Kategori Ruangan Lab">
+                    android:hint="Kategori Ruangan Lab"
+                    app:boxCornerRadiusBottomEnd="8dp"
+                    app:boxCornerRadiusBottomStart="8dp"
+                    app:boxCornerRadiusTopEnd="8dp"
+                    app:boxCornerRadiusTopStart="8dp">
 
                     <AutoCompleteTextView
                         android:id="@+id/actKategoriRuangan"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none" />
+                        android:fontFamily="sans-serif"
+                        android:inputType="none"
+                        android:minHeight="48dp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:hint="Jumlah Unit Fisik (Isi 0 = Tidak Tersedia)"
+                    app:boxCornerRadiusBottomEnd="8dp"
+                    app:boxCornerRadiusBottomStart="8dp"
+                    app:boxCornerRadiusTopEnd="8dp"
+                    app:boxCornerRadiusTopStart="8dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtStok"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Jumlah Unit Fisik (Isi 0 = Tidak Tersedia)"
-                        android:inputType="number" />
+                        android:fontFamily="sans-serif"
+                        android:inputType="number"
+                        android:minHeight="48dp" />
                 </com.google.android.material.textfield.TextInputLayout>
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSimpan"
+            style="@style/Widget.Material3.Button"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="56dp"
             android:layout_marginTop="32dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
             android:text="SIMPAN DATA ALAT"
             android:textSize="16sp"
-            android:textStyle="bold"
-            app:cornerRadius="12dp"
-            app:backgroundTint="#4CAF50" />
+            app:backgroundTint="@color/colorSecondary"
+            app:cornerRadius="16dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBatal"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginBottom="24dp"
+            android:layout_height="56dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="sans-serif-medium"
             android:text="Batal dan Kembali"
-            android:textColor="#546E7A"
+            android:textColor="@color/colorTextSecondary"
             android:textSize="16sp" />
 
     </LinearLayout>

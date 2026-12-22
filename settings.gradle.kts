@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CRUD UP IMAGE"
+rootProject.name = "ItemLab"
 include(":app")
  

@@ -2,10 +2,10 @@ package com.example.crudupimage;
 
 public class Config {
     // Nama folder proyek PHP aktif di C:/xampp/htdocs/
-    public static final String FOLDER_NAME = "itemlab_crud";
+    public static final String FOLDER_NAME = "itemlab";
 
-    // IP Wi-Fi Laptop (digunakan untuk bypass firewall emulator/device)
-    public static final String LAPTOP_IP = "192.168.1.109";
+    // IP Wi-Fi Laptop aktif saat ini:
+    public static final String LAPTOP_IP = "192.168.1.6";
 
     public static String getBaseUrl() {
         return "http://" + LAPTOP_IP + "/" + FOLDER_NAME + "/";
