@@ -1,11 +1,17 @@
 package com.example.crudupimage;
+
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,81 +20,98 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.android.volley.Request;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import com.bumptech.glide.Glide;
-public class ProdukAdapter
-        extends RecyclerView.Adapter<ProdukAdapter.ProdukViewHolder> {
+
+public class ProdukAdapter extends RecyclerView.Adapter<ProdukAdapter.ProdukViewHolder> {
     private Context context;
     private List<Produk> produkList;
     private String URL_HAPUS = Config.BASE_URL + "hapus_produk.php";
+    private String currentQuery = "";
+
     public ProdukAdapter(Context context, List<Produk> produkList) {
         this.context = context;
         this.produkList = produkList;
     }
 
-    public void setFilter(List<Produk> filterList) {
-        produkList = filterList;
+    public void setFilter(List<Produk> filterList, String query) {
+        this.produkList = filterList;
+        this.currentQuery = query;
         notifyDataSetChanged();
     }
+
     @NonNull
     @Override
-    public ProdukViewHolder onCreateViewHolder(
-            @NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context)
-                .inflate(R.layout.item_produk, parent, false);
+    public ProdukViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(context).inflate(R.layout.item_produk, parent, false);
         return new ProdukViewHolder(view);
     }
+
     @Override
-    public void onBindViewHolder(
-            @NonNull ProdukViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ProdukViewHolder holder, int position) {
         Produk produk = produkList.get(position);
-        holder.txtNamaProduk.setText(produk.getNamaProduk());
-        holder.txtHarga.setText("Tahun Beli: " + produk.getHarga());
-        holder.txtStok.setText("Jumlah Unit: " + produk.getStok());
+
+        highlightText(holder.txtNamaProduk, produk.getNamaProduk(), currentQuery);
+        highlightText(holder.txtHarga, produk.getHarga(), currentQuery);
+        highlightText(holder.txtStok, produk.getStok() + " Unit", currentQuery);
+        
         if (holder.txtKategoriRuangan != null) {
-            holder.txtKategoriRuangan.setText("Ruangan: " + produk.getKategoriRuangan());
+            highlightText(holder.txtKategoriRuangan, produk.getKategoriRuangan(), currentQuery);
         }
 
         try {
             int stokCount = Integer.parseInt(produk.getStok());
-            if (stokCount > 0) {
+            if (stokCount > 5) {
                 holder.txtStatus.setText("Tersedia");
-                holder.txtStatus.setBackgroundColor(Color.parseColor("#4CAF50")); // Green
+                holder.txtStatus.setTextColor(Color.parseColor("#2E7D32")); // Dark Green
+                holder.cardStatus.setCardBackgroundColor(Color.parseColor("#E8F5E9")); // Light Green
+            } else if (stokCount > 0) {
+                holder.txtStatus.setText("Dipinjam");
+                holder.txtStatus.setTextColor(Color.parseColor("#E65100")); // Dark Orange
+                holder.cardStatus.setCardBackgroundColor(Color.parseColor("#FFF3E0")); // Light Orange
             } else {
-                holder.txtStatus.setText("Tidak Tersedia");
-                holder.txtStatus.setBackgroundColor(Color.parseColor("#F44336")); // Red
+                holder.txtStatus.setText("Rusak");
+                holder.txtStatus.setTextColor(Color.parseColor("#C62828")); // Dark Red
+                holder.cardStatus.setCardBackgroundColor(Color.parseColor("#FFEBEE")); // Light Red
             }
         } catch (NumberFormatException e) {
             holder.txtStatus.setText("Tersedia");
-            holder.txtStatus.setBackgroundColor(Color.parseColor("#4CAF50"));
+            holder.txtStatus.setTextColor(Color.parseColor("#2E7D32"));
+            holder.cardStatus.setCardBackgroundColor(Color.parseColor("#E8F5E9"));
         }
-        
+
         String namaAlat = produk.getNamaAlat();
         SharedPreferences prefs = context.getSharedPreferences("ImageCache", Context.MODE_PRIVATE);
         String localUriStr = prefs.getString("uri_" + produk.getId(), prefs.getString("uri_" + namaAlat, null));
 
         if (localUriStr != null && !localUriStr.isEmpty()) {
-            Log.d("GambarProduk", "Memuat dari Cache Lokal: " + localUriStr);
             Glide.with(context)
                     .load(Uri.parse(localUriStr))
-                    .listener(new com.bumptech.glide.request.RequestListener<Drawable>() {
+                    .listener(new RequestListener<Drawable>() {
                         @Override
-                        public boolean onLoadFailed(@Nullable com.bumptech.glide.load.engine.GlideException e, Object model, com.bumptech.glide.request.target.Target<Drawable> target, boolean isFirstResource) {
-                            Log.e("GlideError", "Gagal load cache lokal, coba load server URL", e);
+                        public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                             loadFromServer(holder, produk);
                             return true;
                         }
 
                         @Override
-                        public boolean onResourceReady(Drawable resource, Object model, com.bumptech.glide.request.target.Target<Drawable> target, com.bumptech.glide.load.DataSource dataSource, boolean isFirstResource) {
+                        public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
                             return false;
                         }
                     })
@@ -109,6 +132,7 @@ public class ProdukAdapter
             intent.putExtra("gambar_url", produk.getFotoAlat());
             context.startActivity(intent);
         });
+
         holder.btnHapus.setOnClickListener(v -> {
             new AlertDialog.Builder(context)
                     .setTitle("Konfirmasi Hapus")
@@ -118,6 +142,33 @@ public class ProdukAdapter
                     .setNegativeButton("Batal", null)
                     .show();
         });
+        
+        holder.itemView.setOnClickListener(v -> {
+            // Placeholder click action if needed
+            Toast.makeText(context, "Clicked: " + produk.getNamaAlat(), Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void highlightText(TextView textView, String originalText, String query) {
+        if (query == null || query.isEmpty()) {
+            textView.setText(originalText);
+            return;
+        }
+        String lowerOriginal = originalText.toLowerCase();
+        String lowerQuery = query.toLowerCase();
+        int start = lowerOriginal.indexOf(lowerQuery);
+        if (start < 0) {
+            textView.setText(originalText);
+            return;
+        }
+        SpannableString spannable = new SpannableString(originalText);
+        while (start >= 0) {
+            int end = start + query.length();
+            spannable.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            spannable.setSpan(new ForegroundColorSpan(Color.parseColor("#1565C0")), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            start = lowerOriginal.indexOf(lowerQuery, end);
+        }
+        textView.setText(spannable);
     }
 
     private void loadFromServer(ProdukViewHolder holder, Produk produk) {
@@ -125,12 +176,9 @@ public class ProdukAdapter
         if (imageUrl != null) {
             imageUrl = imageUrl.trim().replace("\\", "/");
         }
-        Log.d("GambarProduk", "URL asli dari DB: " + imageUrl);
 
         if (imageUrl != null && !imageUrl.isEmpty() && !imageUrl.equals("null") && !imageUrl.equals("undefined")) {
-            if (imageUrl.startsWith("content://") || imageUrl.startsWith("file://")) {
-                Log.d("GambarProduk", "Local URI detected from DB");
-            } else {
+            if (!imageUrl.startsWith("content://") && !imageUrl.startsWith("file://")) {
                 if (imageUrl.startsWith("/")) {
                     imageUrl = imageUrl.substring(1);
                 }
@@ -150,19 +198,17 @@ public class ProdukAdapter
             }
 
             final String finalImageUrl = imageUrl;
-            Log.d("GambarProduk", "URL final ke Glide: " + finalImageUrl);
             Glide.with(context)
                     .load(finalImageUrl)
-                    .listener(new com.bumptech.glide.request.RequestListener<Drawable>() {
+                    .listener(new RequestListener<Drawable>() {
                         @Override
-                        public boolean onLoadFailed(@Nullable com.bumptech.glide.load.engine.GlideException e, Object model, com.bumptech.glide.request.target.Target<Drawable> target, boolean isFirstResource) {
-                            Log.e("GlideError", "Gagal load gambar dari URL server: " + finalImageUrl, e);
+                        public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                             holder.imgProduk.setImageResource(android.R.drawable.ic_menu_gallery);
                             return true;
                         }
 
                         @Override
-                        public boolean onResourceReady(Drawable resource, Object model, com.bumptech.glide.request.target.Target<Drawable> target, com.bumptech.glide.load.DataSource dataSource, boolean isFirstResource) {
+                        public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
                             return false;
                         }
                     })
@@ -170,10 +216,10 @@ public class ProdukAdapter
                     .error(android.R.drawable.ic_menu_report_image)
                     .into(holder.imgProduk);
         } else {
-            Log.d("GambarProduk", "URL dan Cache Kosong, set default.");
             holder.imgProduk.setImageResource(android.R.drawable.ic_menu_gallery);
         }
     }
+
     private void hapusProduk(String id, int position) {
         StringRequest request = new StringRequest(
                 Request.Method.POST,
@@ -185,7 +231,7 @@ public class ProdukAdapter
                     produkList.remove(position);
                     notifyItemRemoved(position);
                     notifyItemRangeChanged(position, produkList.size());
-                    
+
                     if (context instanceof MainActivity) {
                         ((MainActivity) context).tampilProduk();
                     }
@@ -204,14 +250,18 @@ public class ProdukAdapter
         request.setShouldCache(false);
         Volley.newRequestQueue(context).add(request);
     }
+
     @Override
     public int getItemCount() {
         return produkList.size();
     }
+
     public static class ProdukViewHolder extends RecyclerView.ViewHolder {
         TextView txtNamaProduk, txtHarga, txtStok, txtKategoriRuangan, txtStatus;
         ImageView imgProduk;
         Button btnEdit, btnHapus;
+        CardView cardStatus;
+
         public ProdukViewHolder(@NonNull View itemView) {
             super(itemView);
             txtNamaProduk = itemView.findViewById(R.id.txtNamaProduk);
@@ -222,6 +272,7 @@ public class ProdukAdapter
             imgProduk = itemView.findViewById(R.id.imgProduk);
             btnEdit = itemView.findViewById(R.id.btnEdit);
             btnHapus = itemView.findViewById(R.id.btnHapus);
+            cardStatus = itemView.findViewById(R.id.cardStatus);
         }
     }
 }

@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">InventarisLab</string>
+    <!-- Add other strings if necessary, we can use hardcoded in layout if not strictly required to externalize, but it's better to keep it clean. For now I'll just leave app_name -->
 </resources>

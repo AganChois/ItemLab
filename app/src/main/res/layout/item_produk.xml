@@ -3,130 +3,177 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    android:layout_marginHorizontal="4dp"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/colorSurface"
     app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:cardBackgroundColor="@android:color/white">
+    app:cardElevation="4dp"
+    app:rippleColor="#33000000">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="wrap_content">
 
+        <!-- Image -->
         <ImageView
             android:id="@+id/imgProduk"
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:background="#ECEFF1"
+            android:contentDescription="Gambar Alat"
             android:scaleType="centerCrop"
             android:src="@android:drawable/ic_menu_gallery"
-            android:contentDescription="Gambar Alat" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Status Badge -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            app:cardBackgroundColor="#E8F5E9"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeWidth="0dp">
+
+            <TextView
+                android:id="@+id/txtStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:text="Tersedia"
+                android:textColor="#2E7D32"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Product Details -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/contentLayout"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imgProduk">
 
+            <TextView
+                android:id="@+id/txtNamaProduk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="Nama Alat"
+                android:textColor="@color/colorTextPrimary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Info Row (Year, Quantity, Room) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
+                android:layout_marginBottom="16dp"
                 android:gravity="center_vertical">
 
                 <TextView
-                    android:id="@+id/txtNamaProduk"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Nama Alat"
-                    android:textColor="#1976D2"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/txtHarga"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardCornerRadius="8dp"
-                    app:cardElevation="0dp"
-                    app:strokeWidth="0dp">
+                    android:drawablePadding="4dp"
+                    android:gravity="center_vertical"
+                    android:text="2023"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="12sp"
+                    app:drawableStartCompat="@android:drawable/ic_menu_today"
+                    app:drawableTint="@color/colorTextSecondary" />
 
-                    <TextView
-                        android:id="@+id/txtStatus"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="#4CAF50"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="6dp"
-                        android:text="Tersedia"
-                        android:textColor="@android:color/white"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </com.google.android.material.card.MaterialCardView>
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@color/colorTextSecondary" />
+
+                <TextView
+                    android:id="@+id/txtStok"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="4dp"
+                    android:gravity="center_vertical"
+                    android:text="5 Unit"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="12sp"
+                    app:drawableStartCompat="@android:drawable/ic_menu_sort_by_size"
+                    app:drawableTint="@color/colorTextSecondary" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="12dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@color/colorTextSecondary" />
+
+                <TextView
+                    android:id="@+id/txtKategoriRuangan"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="4dp"
+                    android:gravity="center_vertical"
+                    android:text="Lab Prog"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="12sp"
+                    app:drawableStartCompat="@android:drawable/ic_menu_compass"
+                    app:drawableTint="@color/colorTextSecondary" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/txtHarga"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Tahun Beli: 2023"
-                android:textSize="14sp"
-                android:textColor="#546E7A"
-                app:drawableStartCompat="@android:drawable/ic_menu_today"
-                android:drawablePadding="8dp" />
-
-            <TextView
-                android:id="@+id/txtStok"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Jumlah Unit: 5"
-                android:textSize="14sp"
-                android:textColor="#546E7A"
-                app:drawableStartCompat="@android:drawable/ic_menu_sort_by_size"
-                android:drawablePadding="8dp" />
-
-            <TextView
-                android:id="@+id/txtKategoriRuangan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Ruangan: Lab Programming"
-                android:textSize="14sp"
-                android:textColor="#546E7A"
-                app:drawableStartCompat="@android:drawable/ic_menu_compass"
-                android:drawablePadding="8dp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E0E0E0"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="8dp"/>
+                android:layout_marginBottom="12dp"
+                android:background="#E0E0E0" />
 
+            <!-- Action Buttons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="end">
+                android:gravity="end"
+                android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEdit"
-                    style="@style/Widget.Material3.Button.TextButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
                     android:text="Ubah"
-                    android:textColor="#1976D2" />
+                    android:textColor="@color/colorPrimary"
+                    app:icon="@android:drawable/ic_menu_edit"
+                    app:iconTint="@color/colorPrimary" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnHapus"
-                    style="@style/Widget.Material3.Button.TextButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Hapus"
-                    android:textColor="#D32F2F" />
+                    android:textColor="@color/colorError"
+                    app:strokeColor="@color/colorError"
+                    app:icon="@android:drawable/ic_menu_delete"
+                    app:iconTint="@color/colorError" />
             </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>
