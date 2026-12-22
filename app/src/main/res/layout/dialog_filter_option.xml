@@ -71,15 +71,7 @@
             style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Tersedia (> 0 Unit)"
-            app:chipCornerRadius="16dp" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipStatusTidakTersedia"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tidak Tersedia (0 Unit)"
+            android:text="Tersedia"
             app:chipCornerRadius="16dp" />
     </com.google.android.material.chip.ChipGroup>
 
