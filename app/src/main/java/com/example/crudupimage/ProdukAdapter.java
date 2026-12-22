@@ -12,7 +12,6 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -67,33 +66,48 @@ public class ProdukAdapter extends RecyclerView.Adapter<ProdukAdapter.ProdukView
     public void onBindViewHolder(@NonNull ProdukViewHolder holder, int position) {
         Produk produk = produkList.get(position);
 
-        highlightText(holder.txtNamaProduk, produk.getNamaProduk(), currentQuery);
-        highlightText(holder.txtHarga, produk.getHarga(), currentQuery);
-        highlightText(holder.txtStok, produk.getStok() + " Unit", currentQuery);
-        
-        if (holder.txtKategoriRuangan != null) {
-            highlightText(holder.txtKategoriRuangan, produk.getKategoriRuangan(), currentQuery);
-        }
-
-        try {
-            int stokCount = Integer.parseInt(produk.getStok());
-            if (stokCount > 5) {
-                holder.txtStatus.setText("Tersedia");
-                holder.txtStatus.setTextColor(Color.parseColor("#2E7D32")); // Dark Green
-                holder.cardStatus.setCardBackgroundColor(Color.parseColor("#E8F5E9")); // Light Green
-            } else if (stokCount > 0) {
-                holder.txtStatus.setText("Dipinjam");
-                holder.txtStatus.setTextColor(Color.parseColor("#E65100")); // Dark Orange
-                holder.cardStatus.setCardBackgroundColor(Color.parseColor("#FFF3E0")); // Light Orange
-            } else {
-                holder.txtStatus.setText("Rusak");
-                holder.txtStatus.setTextColor(Color.parseColor("#C62828")); // Dark Red
-                holder.cardStatus.setCardBackgroundColor(Color.parseColor("#FFEBEE")); // Light Red
+        if (produk.getId().equals("not_found")) {
+            holder.txtNamaProduk.setText(produk.getNamaProduk());
+            if (holder.txtHarga != null) holder.txtHarga.setText("Tahun Beli: -");
+            if (holder.txtStok != null) holder.txtStok.setText("Status: Barang tidak tersedia di lab ini");
+            if (holder.txtStatus != null) {
+                holder.txtStatus.setText("Tidak Tersedia");
+                holder.txtStatus.setTextColor(Color.parseColor("#C62828"));
+                if (holder.cardStatus != null) holder.cardStatus.setCardBackgroundColor(Color.parseColor("#FFEBEE"));
             }
-        } catch (NumberFormatException e) {
-            holder.txtStatus.setText("Tersedia");
-            holder.txtStatus.setTextColor(Color.parseColor("#2E7D32"));
-            holder.cardStatus.setCardBackgroundColor(Color.parseColor("#E8F5E9"));
+            if (holder.btnEdit != null) holder.btnEdit.setVisibility(View.GONE);
+            if (holder.btnHapus != null) holder.btnHapus.setVisibility(View.GONE);
+        } else {
+            highlightText(holder.txtNamaProduk, produk.getNamaProduk(), currentQuery);
+            if (holder.txtHarga != null) highlightText(holder.txtHarga, produk.getHarga(), currentQuery);
+            if (holder.txtStok != null) highlightText(holder.txtStok, produk.getStok() + " Unit", currentQuery);
+            if (holder.txtKategoriRuangan != null) highlightText(holder.txtKategoriRuangan, produk.getKategoriRuangan(), currentQuery);
+
+            if (holder.btnEdit != null) holder.btnEdit.setVisibility(View.VISIBLE);
+            if (holder.btnHapus != null) holder.btnHapus.setVisibility(View.VISIBLE);
+
+            try {
+                int stokCount = Integer.parseInt(produk.getStok());
+                if (stokCount > 0) {
+                    if (holder.txtStatus != null) {
+                        holder.txtStatus.setText("Tersedia");
+                        holder.txtStatus.setTextColor(Color.parseColor("#2E7D32"));
+                        if (holder.cardStatus != null) holder.cardStatus.setCardBackgroundColor(Color.parseColor("#E8F5E9"));
+                    }
+                } else {
+                    if (holder.txtStatus != null) {
+                        holder.txtStatus.setText("Tidak Tersedia");
+                        holder.txtStatus.setTextColor(Color.parseColor("#C62828"));
+                        if (holder.cardStatus != null) holder.cardStatus.setCardBackgroundColor(Color.parseColor("#FFEBEE"));
+                    }
+                }
+            } catch (NumberFormatException e) {
+                if (holder.txtStatus != null) {
+                    holder.txtStatus.setText("Tersedia");
+                    holder.txtStatus.setTextColor(Color.parseColor("#2E7D32"));
+                    if (holder.cardStatus != null) holder.cardStatus.setCardBackgroundColor(Color.parseColor("#E8F5E9"));
+                }
+            }
         }
 
         String namaAlat = produk.getNamaAlat();
@@ -122,34 +136,38 @@ public class ProdukAdapter extends RecyclerView.Adapter<ProdukAdapter.ProdukView
             loadFromServer(holder, produk);
         }
 
-        holder.btnEdit.setOnClickListener(v -> {
-            Intent intent = new Intent(context, AddEditActivity.class);
-            intent.putExtra("id", produk.getId());
-            intent.putExtra("nama_produk", produk.getNamaAlat());
-            intent.putExtra("harga", produk.getTahunBeli());
-            intent.putExtra("stok", produk.getJumlahUnit());
-            intent.putExtra("kategori_ruangan", produk.getKategoriRuangan());
-            intent.putExtra("gambar_url", produk.getFotoAlat());
-            context.startActivity(intent);
-        });
+        if (holder.btnEdit != null) {
+            holder.btnEdit.setOnClickListener(v -> {
+                Intent intent = new Intent(context, AddEditActivity.class);
+                intent.putExtra("id", produk.getId());
+                intent.putExtra("nama_produk", produk.getNamaAlat());
+                intent.putExtra("harga", produk.getTahunBeli());
+                intent.putExtra("stok", produk.getJumlahUnit());
+                intent.putExtra("kategori_ruangan", produk.getKategoriRuangan());
+                intent.putExtra("gambar_url", produk.getFotoAlat());
+                context.startActivity(intent);
+            });
+        }
 
-        holder.btnHapus.setOnClickListener(v -> {
-            new AlertDialog.Builder(context)
-                    .setTitle("Konfirmasi Hapus")
-                    .setMessage("Apakah Anda yakin ingin menghapus data alat '" + produk.getNamaAlat() + "'?")
-                    .setPositiveButton("Ya, Hapus", (dialog, which) ->
-                            hapusProduk(produk.getId(), position))
-                    .setNegativeButton("Batal", null)
-                    .show();
-        });
-        
+        if (holder.btnHapus != null) {
+            holder.btnHapus.setOnClickListener(v -> {
+                new AlertDialog.Builder(context)
+                        .setTitle("Konfirmasi Hapus")
+                        .setMessage("Apakah Anda yakin ingin menghapus data alat '" + produk.getNamaAlat() + "'?")
+                        .setPositiveButton("Ya, Hapus", (dialog, which) ->
+                                hapusProduk(produk.getId(), position))
+                        .setNegativeButton("Batal", null)
+                        .show();
+            });
+        }
+
         holder.itemView.setOnClickListener(v -> {
-            // Placeholder click action if needed
-            Toast.makeText(context, "Clicked: " + produk.getNamaAlat(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, "Terpilih: " + produk.getNamaAlat(), Toast.LENGTH_SHORT).show();
         });
     }
 
     private void highlightText(TextView textView, String originalText, String query) {
+        if (textView == null) return;
         if (query == null || query.isEmpty()) {
             textView.setText(originalText);
             return;
@@ -228,10 +246,11 @@ public class ProdukAdapter extends RecyclerView.Adapter<ProdukAdapter.ProdukView
                     Toast.makeText(context,
                             "Data alat berhasil dihapus",
                             Toast.LENGTH_SHORT).show();
-                    produkList.remove(position);
-                    notifyItemRemoved(position);
-                    notifyItemRangeChanged(position, produkList.size());
-
+                    if (position < produkList.size()) {
+                        produkList.remove(position);
+                        notifyItemRemoved(position);
+                        notifyItemRangeChanged(position, produkList.size());
+                    }
                     if (context instanceof MainActivity) {
                         ((MainActivity) context).tampilProduk();
                     }

@@ -12,20 +12,21 @@
         android:background="@color/colorBackground"
         app:elevation="0dp">
 
+        <!-- Top App Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/colorPrimary"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="16dp"
-            android:paddingVertical="12dp"
-            android:gravity="center_vertical">
+            android:paddingVertical="12dp">
 
             <ImageView
                 android:layout_width="36dp"
                 android:layout_height="36dp"
-                android:src="@drawable/logo"
-                android:layout_marginEnd="12dp" />
+                android:layout_marginEnd="12dp"
+                android:src="@drawable/logo" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -38,9 +39,9 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:text="InventarisLab"
-                    android:textStyle="bold"
                     android:textColor="@color/white"
-                    android:textSize="22sp" />
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -57,19 +58,20 @@
                 android:text="Keluar"
                 android:textColor="@color/white"
                 app:backgroundTint="@color/colorError"
+                app:cornerRadius="8dp"
                 app:icon="@android:drawable/ic_lock_power_off"
-                app:iconTint="@color/white"
-                app:cornerRadius="8dp" />
+                app:iconTint="@color/white" />
         </LinearLayout>
 
+        <!-- Search Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/colorBackground"
             android:orientation="vertical"
             android:paddingHorizontal="16dp"
             android:paddingTop="16dp"
-            android:paddingBottom="8dp"
-            android:background="@color/colorBackground">
+            android:paddingBottom="8dp">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/searchLayout"
@@ -77,13 +79,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Cari nama alat, ruangan, atau tahun..."
-                app:startIconDrawable="@android:drawable/ic_menu_search"
-                app:endIconMode="clear_text"
-                app:boxCornerRadiusTopStart="28dp"
-                app:boxCornerRadiusTopEnd="28dp"
-                app:boxCornerRadiusBottomStart="28dp"
+                app:boxBackgroundColor="@color/colorSurface"
                 app:boxCornerRadiusBottomEnd="28dp"
-                app:boxBackgroundColor="@color/colorSurface">
+                app:boxCornerRadiusBottomStart="28dp"
+                app:boxCornerRadiusTopEnd="28dp"
+                app:boxCornerRadiusTopStart="28dp"
+                app:endIconMode="clear_text"
+                app:startIconDrawable="@android:drawable/ic_menu_search">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtSearch"
@@ -96,76 +98,32 @@
 
         </LinearLayout>
 
+        <!-- Dynamic Lab Chips (Scrollable Horizontal) -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/colorBackground"
             android:clipToPadding="false"
             android:paddingHorizontal="16dp"
             android:paddingBottom="8dp"
-            android:scrollbars="none"
-            android:background="@color/colorBackground">
+            android:scrollbars="none">
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupLab"
+            <LinearLayout
+                android:id="@+id/labChipContainer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:singleSelection="true">
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipSemuaLab"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="Semua Lab" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipLabProg"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Lab Programming" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipLabKom"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Lab Komputer" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipLabAI"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Lab AI" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipLabSains"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Lab Sains Data" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipLabG4D"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Lab Ruangan G4D" />
-            </com.google.android.material.chip.ChipGroup>
+                android:orientation="horizontal" />
         </HorizontalScrollView>
 
+        <!-- Summary & Sort Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
+            android:background="@color/colorBackground"
             android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:paddingHorizontal="20dp"
-            android:paddingBottom="8dp"
-            android:background="@color/colorBackground">
+            android:paddingBottom="8dp">
 
             <TextView
                 android:id="@+id/txtStatusSummary"
@@ -190,13 +148,13 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
+    <!-- Main Content Area with Swipe Refresh -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <!-- Recycler View inside a FrameLayout to easily overlay Loading & Empty state -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -217,8 +175,8 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:visibility="gone"
-                android:padding="24dp">
+                android:padding="24dp"
+                android:visibility="gone">
 
                 <ImageView
                     android:layout_width="120dp"
@@ -263,7 +221,7 @@
         </FrameLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-    <!-- FAB -->
+    <!-- Floating Action Button -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/btnTambah"
         android:layout_width="wrap_content"

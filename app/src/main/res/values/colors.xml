@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Colors from Radika's update -->
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#054DA6</color>
+    <color name="bg_app">#F5F7FA</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="text_primary">#202124</color>
+    <color name="text_secondary">#546E7A</color>
+    <color name="accent_green">#4CAF50</color>
+    <color name="accent_green_dark">#129656</color>
+    <color name="danger_red">#E53935</color>
+    <color name="summary_card_bg">#E3F2FD</color>
+    <color name="summary_card_stroke">#BBDEFB</color>
+    <color name="chip_bg_inactive">#FFFFFF</color>
+    <color name="chip_stroke">#CBD5E1</color>
+    <color name="divider_color">#E0E0E0</color>
+
+    <!-- Colors from our custom UI -->
     <color name="colorPrimary">#1565C0</color>
     <color name="colorOnPrimary">#FFFFFF</color>
     <color name="colorSecondary">#E53935</color>
@@ -10,4 +25,8 @@
     <color name="colorSurface">#FFFFFF</color>
     <color name="colorTextPrimary">#202124</color>
     <color name="colorTextSecondary">#546E7A</color>
+
+    <!-- Standard Colors -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
 </resources>

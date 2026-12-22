@@ -42,6 +42,7 @@ public class AddEditActivity extends AppCompatActivity {
     Uri selectedImageUri;
     Uri cameraImageUri;
     ActivityResultLauncher<Uri> cameraLauncher;
+    ActivityResultLauncher<String> galleryLauncher;
     String id = "";
     boolean isEdit = false;
     private String selectedLab = "Lab Programming";
@@ -66,19 +67,9 @@ public class AddEditActivity extends AppCompatActivity {
         
         btnBatal.setOnClickListener(v -> finish());
 
-        // Set pilihan dropdown kategori ruangan lab
-        String[] pilihanLab = new String[] {
-            "Lab Programming",
-            "Lab Komputer",
-            "Lab AI",
-            "Lab Sains Data",
-            "Lab Ruangan G4D",
-            "Lab Multimedia",
-            "Lab Networking",
-            "Lab Elektronika & IoT",
-            "Lab Basis Data",
-            "Ruang Lab Umum"
-        };
+        // Set pilihan dropdown kategori ruangan lab (disamakan persis dengan daftar lab di beranda)
+        java.util.ArrayList<String> labList = MainActivity.getLabList(this);
+        String[] pilihanLab = labList.toArray(new String[0]);
         ArrayAdapter<String> adapterLab = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, pilihanLab);
         actKategoriRuangan.setAdapter(adapterLab);
         actKategoriRuangan.setInputType(android.text.InputType.TYPE_NULL);
@@ -87,6 +78,28 @@ public class AddEditActivity extends AppCompatActivity {
             actKategoriRuangan.setText(selectedLab, false);
             Log.d("LabSelection", "User memilih lab: " + selectedLab);
         });
+
+        galleryLauncher = registerForActivityResult(
+                new ActivityResultContracts.GetContent(),
+                uri -> {
+                    if (uri != null) {
+                        selectedImageUri = uri;
+                        imgPreview.setImageURI(selectedImageUri);
+                        try {
+                            compressedImageBytes = getBytesFromUri(selectedImageUri);
+                            String nama = edtNamaProduk.getText().toString().trim();
+                            if (!nama.isEmpty()) {
+                                saveImageToInternalCache(selectedImageUri, nama);
+                            }
+                            if (!id.isEmpty()) {
+                                saveImageToInternalCache(selectedImageUri, id);
+                            }
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+        );
 
         cameraLauncher = registerForActivityResult(
                 new ActivityResultContracts.TakePicture(),
@@ -138,8 +151,14 @@ public class AddEditActivity extends AppCompatActivity {
                 Glide.with(this).load(gambarUrl).into(imgPreview);
             }
         } else {
-            selectedLab = "Lab Programming";
-            actKategoriRuangan.setText(selectedLab, false);
+            String kategori = getIntent().getStringExtra("kategori_ruangan");
+            if (kategori != null && !kategori.trim().isEmpty()) {
+                selectedLab = kategori;
+                actKategoriRuangan.setText(selectedLab, false);
+            } else {
+                selectedLab = "Lab Programming";
+                actKategoriRuangan.setText(selectedLab, false);
+            }
         }
 
         btnPilihGambar.setOnClickListener(v -> pilihGambar());
@@ -152,8 +171,13 @@ public class AddEditActivity extends AppCompatActivity {
     }
 
     private void pilihGambar() {
-        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        startActivityForResult(intent, PICK_IMAGE_REQUEST);
+        try {
+            Intent intent = new Intent(Intent.ACTION_PICK);
+            intent.setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
+            startActivityForResult(intent, PICK_IMAGE_REQUEST);
+        } catch (Exception e) {
+            galleryLauncher.launch("image/*");
+        }
     }
 
     private void ambilFoto() {
@@ -212,8 +236,21 @@ public class AddEditActivity extends AppCompatActivity {
             edtHarga.requestFocus();
             return false;
         }
-        if (edtStok.getText().toString().trim().isEmpty()) {
+        String stokStr = edtStok.getText().toString().trim();
+        if (stokStr.isEmpty()) {
             edtStok.setError("Jumlah unit wajib diisi");
+            edtStok.requestFocus();
+            return false;
+        }
+        try {
+            int stokVal = Integer.parseInt(stokStr);
+            if (stokVal <= 0) {
+                edtStok.setError("Jumlah unit harus lebih dari 0 (tidak boleh 0)");
+                edtStok.requestFocus();
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            edtStok.setError("Jumlah unit harus berupa angka yang valid");
             edtStok.requestFocus();
             return false;
         }
@@ -273,11 +310,11 @@ public class AddEditActivity extends AppCompatActivity {
                     if (error instanceof TimeoutError) {
                         message = "Koneksi Timeout. Pastikan Apache & MySQL di XAMPP sudah di-START!";
                     } else if (error instanceof NoConnectionError) {
-                        message = "Tidak ada koneksi ke server XAMPP.";
+                        message = "Gagal terhubung ke " + Config.getBaseUrl() + ". Cek Apache XAMPP & Wi-Fi.";
                     } else if (error.networkResponse != null) {
                         message = "Server error (Code: " + error.networkResponse.statusCode + ").";
                     } else {
-                        message = "Gagal: " + (error.getMessage() != null ? error.getMessage() : "Cek koneksi XAMPP");
+                        message = "Gagal: " + (error.getMessage() != null ? error.getMessage() : "Cek koneksi XAMPP (" + Config.getBaseUrl() + ")");
                     }
                     Toast.makeText(this, message, Toast.LENGTH_LONG).show();
                 }
@@ -311,10 +348,7 @@ public class AddEditActivity extends AppCompatActivity {
                 if (compressedImageBytes != null && compressedImageBytes.length > 0) {
                     String base64Image = android.util.Base64.encodeToString(compressedImageBytes, android.util.Base64.NO_WRAP);
                     params.put("foto_alat", base64Image);
-                    params.put("gambar_url", base64Image);
                     params.put("gambar", base64Image);
-                    params.put("foto", base64Image);
-                    params.put("image", base64Image);
                 }
 
                 Log.d("UploadParams", "Nama: " + nama + ", Lab: " + selectedLab);
@@ -326,10 +360,8 @@ public class AddEditActivity extends AppCompatActivity {
                 Map<String, DataPart> params = new HashMap<>();
                 if (compressedImageBytes != null && compressedImageBytes.length > 0) {
                     String fileName = "alat_" + System.currentTimeMillis() + ".jpg";
+                    // Kirim 1 key file gambar ("foto_alat") agar server tidak memproses file berulang kali
                     params.put("foto_alat", new DataPart(fileName, compressedImageBytes, "image/jpeg"));
-                    params.put("gambar", new DataPart(fileName, compressedImageBytes, "image/jpeg"));
-                    params.put("foto", new DataPart(fileName, compressedImageBytes, "image/jpeg"));
-                    params.put("image", new DataPart(fileName, compressedImageBytes, "image/jpeg"));
                 }
                 return params;
             }

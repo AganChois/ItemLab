@@ -99,15 +99,15 @@ public class LoginActivity extends AppCompatActivity {
                     error.printStackTrace();
                     String errMessage;
                     if (error instanceof com.android.volley.TimeoutError) {
-                        errMessage = "Koneksi Timeout (Waktu Habis). Pastikan Apache & MySQL di XAMPP Control Panel sudah di-START!";
+                        errMessage = "Koneksi Timeout. Pastikan Apache & MySQL di XAMPP Control Panel sudah di-START!";
                     } else if (error instanceof com.android.volley.NoConnectionError) {
-                        errMessage = "Tidak ada koneksi ke XAMPP (10.0.2.2). Pastikan Apache di XAMPP aktif.";
+                        errMessage = "Gagal terhubung ke " + Config.getBaseUrl() + ". Pastikan Apache di XAMPP aktif & Firewall diizinkan.";
                     } else if (error.networkResponse != null) {
                         errMessage = "Server Error HTTP " + error.networkResponse.statusCode;
                     } else if (error.getMessage() != null && !error.getMessage().isEmpty()) {
                         errMessage = error.getMessage();
                     } else {
-                        errMessage = "Gagal terhubung ke XAMPP. Cek Apache & MySQL.";
+                        errMessage = "Gagal terhubung ke XAMPP (" + Config.getBaseUrl() + "). Cek Apache & MySQL.";
                     }
                     Toast.makeText(LoginActivity.this, errMessage, Toast.LENGTH_LONG).show();
                 }) {
