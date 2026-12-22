@@ -91,25 +91,11 @@
                     android:src="@drawable/ic_search_blue"
                     android:contentDescription="Search Icon" />
 
-                <ImageView
-                    android:id="@+id/imgFilterTuneIcon"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:padding="4dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@drawable/ic_filter_tune"
-                    android:contentDescription="Filter Tune Icon" />
-
                 <EditText
                     android:id="@+id/edtSearch"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_toEndOf="@id/imgSearchIcon"
-                    android:layout_toStartOf="@id/imgFilterTuneIcon"
                     android:layout_marginStart="12dp"
                     android:layout_marginEnd="12dp"
                     android:background="@android:color/transparent"
@@ -130,110 +116,22 @@
             android:paddingHorizontal="16dp"
             android:layout_marginBottom="12dp">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:src="@drawable/ic_filter_icon"
-                    android:contentDescription="Filter Icon" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="Filter Kategori Ruangan Lab:"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary" />
-            </LinearLayout>
-
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:scrollbars="none">
 
                 <LinearLayout
+                    android:id="@+id/labChipContainer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipSemuaLab"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Semua Lab"
-                        android:checked="true"
-                        android:textColor="@color/white"
-                        app:chipBackgroundColor="@color/primary"
-                        app:chipStrokeWidth="0dp"
-                        app:chipCornerRadius="16dp"
-                        android:layout_marginEnd="8dp" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLabProg"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lab Programming"
-                        app:chipIcon="@drawable/ic_chip_flask"
-                        app:chipIconVisible="true"
-                        app:chipCornerRadius="16dp"
-                        android:layout_marginEnd="8dp" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLabKom"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lab Komputer"
-                        app:chipIcon="@drawable/ic_chip_computer"
-                        app:chipIconVisible="true"
-                        app:chipCornerRadius="16dp"
-                        android:layout_marginEnd="8dp" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLabAI"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lab AI"
-                        app:chipIcon="@drawable/ic_chip_ai"
-                        app:chipIconVisible="true"
-                        app:chipCornerRadius="16dp"
-                        android:layout_marginEnd="8dp" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLabSains"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lab Sains Data"
-                        app:chipIcon="@drawable/ic_chip_data"
-                        app:chipIconVisible="true"
-                        app:chipCornerRadius="16dp"
-                        android:layout_marginEnd="8dp" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLabG4D"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lab Ruangan G4D"
-                        app:chipIcon="@drawable/ic_chip_room"
-                        app:chipIconVisible="true"
-                        app:chipCornerRadius="16dp"
-                        android:layout_marginEnd="8dp" />
-
                 </LinearLayout>
             </HorizontalScrollView>
         </LinearLayout>
+
+
 
         <!-- Summary Status Card with Info (i) Icon -->
         <com.google.android.material.card.MaterialCardView

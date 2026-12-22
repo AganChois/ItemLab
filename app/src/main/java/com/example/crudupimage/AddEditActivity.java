@@ -67,19 +67,9 @@ public class AddEditActivity extends AppCompatActivity {
         
         btnBatal.setOnClickListener(v -> finish());
 
-        // Set pilihan dropdown kategori ruangan lab
-        String[] pilihanLab = new String[] {
-            "Lab Programming",
-            "Lab Komputer",
-            "Lab AI",
-            "Lab Sains Data",
-            "Lab Ruangan G4D",
-            "Lab Multimedia",
-            "Lab Networking",
-            "Lab Elektronika & IoT",
-            "Lab Basis Data",
-            "Ruang Lab Umum"
-        };
+        // Set pilihan dropdown kategori ruangan lab (disamakan persis dengan daftar lab di beranda)
+        java.util.ArrayList<String> labList = MainActivity.getLabList(this);
+        String[] pilihanLab = labList.toArray(new String[0]);
         ArrayAdapter<String> adapterLab = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, pilihanLab);
         actKategoriRuangan.setAdapter(adapterLab);
         actKategoriRuangan.setInputType(android.text.InputType.TYPE_NULL);
@@ -169,9 +159,6 @@ public class AddEditActivity extends AppCompatActivity {
                 selectedLab = "Lab Programming";
                 actKategoriRuangan.setText(selectedLab, false);
             }
-            actKategoriRuangan.setEnabled(false);
-            actKategoriRuangan.setFocusable(false);
-            actKategoriRuangan.setClickable(false);
         }
 
         btnPilihGambar.setOnClickListener(v -> pilihGambar());
@@ -249,8 +236,21 @@ public class AddEditActivity extends AppCompatActivity {
             edtHarga.requestFocus();
             return false;
         }
-        if (edtStok.getText().toString().trim().isEmpty()) {
+        String stokStr = edtStok.getText().toString().trim();
+        if (stokStr.isEmpty()) {
             edtStok.setError("Jumlah unit wajib diisi");
+            edtStok.requestFocus();
+            return false;
+        }
+        try {
+            int stokVal = Integer.parseInt(stokStr);
+            if (stokVal <= 0) {
+                edtStok.setError("Jumlah unit harus lebih dari 0 (tidak boleh 0)");
+                edtStok.requestFocus();
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            edtStok.setError("Jumlah unit harus berupa angka yang valid");
             edtStok.requestFocus();
             return false;
         }

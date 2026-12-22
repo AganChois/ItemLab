@@ -51,24 +51,39 @@ public class ProdukAdapter
             @NonNull ProdukViewHolder holder, int position) {
         Produk produk = produkList.get(position);
         holder.txtNamaProduk.setText(produk.getNamaProduk());
-        holder.txtHarga.setText("Tahun Beli: " + produk.getHarga());
-        holder.txtStok.setText("Jumlah Unit: " + produk.getStok());
+        
         if (holder.txtKategoriRuangan != null) {
             holder.txtKategoriRuangan.setText("Ruangan: " + produk.getKategoriRuangan());
         }
 
-        try {
-            int stokCount = Integer.parseInt(produk.getStok());
-            if (stokCount > 0) {
+        if (produk.getId().equals("not_found")) {
+            holder.txtHarga.setText("Tahun Beli: -");
+            holder.txtStok.setText("Status: Barang tidak tersedia di lab ini");
+            holder.txtStatus.setText("Tidak Tersedia");
+            holder.txtStatus.setBackgroundColor(Color.parseColor("#EF4444")); // Danger Red
+            holder.btnEdit.setVisibility(View.GONE);
+            holder.btnHapus.setVisibility(View.GONE);
+        } else {
+            holder.txtHarga.setText("Tahun Beli: " + produk.getHarga());
+            holder.btnEdit.setVisibility(View.VISIBLE);
+            holder.btnHapus.setVisibility(View.VISIBLE);
+
+            try {
+                int stokCount = Integer.parseInt(produk.getStok());
+                if (stokCount > 0) {
+                    holder.txtStok.setText("Jumlah Unit: " + produk.getStok());
+                    holder.txtStatus.setText("Tersedia");
+                    holder.txtStatus.setBackgroundColor(Color.parseColor("#16B86A")); // Accent Green
+                } else {
+                    holder.txtStok.setText("Jumlah Unit: 0 (Kosong)");
+                    holder.txtStatus.setText("Tidak Tersedia");
+                    holder.txtStatus.setBackgroundColor(Color.parseColor("#EF4444")); // Danger Red
+                }
+            } catch (NumberFormatException e) {
+                holder.txtStok.setText("Jumlah Unit: " + produk.getStok());
                 holder.txtStatus.setText("Tersedia");
-                holder.txtStatus.setBackgroundColor(Color.parseColor("#16B86A")); // Accent Green
-            } else {
-                holder.txtStatus.setText("Tidak Tersedia");
-                holder.txtStatus.setBackgroundColor(Color.parseColor("#EF4444")); // Danger Red
+                holder.txtStatus.setBackgroundColor(Color.parseColor("#16B86A"));
             }
-        } catch (NumberFormatException e) {
-            holder.txtStatus.setText("Tersedia");
-            holder.txtStatus.setBackgroundColor(Color.parseColor("#16B86A"));
         }
         
         String namaAlat = produk.getNamaAlat();
@@ -97,6 +112,14 @@ public class ProdukAdapter
                     .into(holder.imgProduk);
         } else {
             loadFromServer(holder, produk);
+        }
+
+        if (produk.getId().equals("not_found")) {
+            holder.btnEdit.setVisibility(View.GONE);
+            holder.btnHapus.setVisibility(View.GONE);
+        } else {
+            holder.btnEdit.setVisibility(View.VISIBLE);
+            holder.btnHapus.setVisibility(View.VISIBLE);
         }
 
         holder.btnEdit.setOnClickListener(v -> {
